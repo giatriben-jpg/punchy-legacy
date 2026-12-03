@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "punchy_legacy",
+  "version": "${version}",
+  "name": "Punchy Legacy",
+  "description": "First-person hand animations for Minecraft 1.16.5 (Fabric). Punchy-style punches, walk/sprint sway, climbing, swimming, equip and look inertia.",
+  "authors": ["Punchy Legacy contributors"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.punchylegacy.PunchyLegacyClient"]
+  },
+  "mixins": [
+    {
+      "config": "punchy_legacy.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.11.3",
+    "fabric": "*",
+    "minecraft": "~1.16.5",
+    "java": ">=8"
+  }
+}

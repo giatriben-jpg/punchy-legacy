@@ -1,0 +1,8 @@
+{
+  "key.categories.punchy_legacy": "Punchy Legacy",
+  "key.punchy_legacy.toggle": "Toggle animations",
+  "key.punchy_legacy.reload": "Reload config",
+  "message.punchy_legacy.enabled": "Punchy Legacy: ON",
+  "message.punchy_legacy.disabled": "Punchy Legacy: OFF",
+  "message.punchy_legacy.reloaded": "Punchy Legacy: config reloaded"
+}
