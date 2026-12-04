@@ -2,11 +2,14 @@ package com.punchylegacy.mixin;
 
 import com.punchylegacy.PunchyAnimator;
 import com.punchylegacy.PunchyConfig;
+import com.punchylegacy.PunchyHand;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.item.HeldItemRenderer;
+import net.minecraft.client.render.model.json.ModelTransformation;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
 import org.spongepowered.asm.mixin.Mixin;
@@ -38,6 +41,31 @@ public abstract class HeldItemRendererMixin {
 							float swingProgress, ItemStack item, float equipProgress, MatrixStack matrices,
 							VertexConsumerProvider vertexConsumers, int light, CallbackInfo ci) {
 		matrices.pop();
+	}
+
+	/**
+	 * HeldItemRenderer#renderItem is called with the matrices already in held-item space.
+	 * Draw the player's arm there, before the item, so it appears gripping the item.
+	 * Only first-person modes are handled (third person also uses renderItem).
+	 */
+	@Inject(method = "renderItem", at = @At("HEAD"))
+	private void punchy$drawArm(LivingEntity entity, ItemStack stack, ModelTransformation.Mode renderMode,
+								boolean leftHanded, MatrixStack matrices, VertexConsumerProvider vertexConsumers,
+								int light, CallbackInfo ci) {
+		PunchyConfig cfg = PunchyConfig.get();
+		if (!cfg.enabled || !cfg.showHandWithItem) {
+			return;
+		}
+		if (!renderMode.isFirstPerson() || stack.isEmpty()) {
+			return;
+		}
+		if (!(entity instanceof AbstractClientPlayerEntity) || entity.isInvisible()) {
+			return;
+		}
+		if (entity != MinecraftClient.getInstance().player) {
+			return;
+		}
+		PunchyHand.renderArm((AbstractClientPlayerEntity) entity, leftHanded, matrices, vertexConsumers, light);
 	}
 
 	/**
