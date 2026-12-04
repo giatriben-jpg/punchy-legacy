@@ -2,7 +2,7 @@ package com.punchylegacy;
 
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.client.util.math.Vector3f;
+import net.minecraft.util.math.Vec3f;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.MathHelper;
@@ -168,9 +168,9 @@ public final class PunchyAnimator {
 		matrices.translate(tx, ty, tz);
 		double px = SHOULDER_X * side;
 		matrices.translate(px, SHOULDER_Y, SHOULDER_Z);
-		matrices.multiply(Vector3f.POSITIVE_Y.getDegreesQuaternion(ry));
-		matrices.multiply(Vector3f.POSITIVE_X.getDegreesQuaternion(rx));
-		matrices.multiply(Vector3f.POSITIVE_Z.getDegreesQuaternion(rz));
+		matrices.multiply(Vec3f.POSITIVE_Y.getDegreesQuaternion(ry));
+		matrices.multiply(Vec3f.POSITIVE_X.getDegreesQuaternion(rx));
+		matrices.multiply(Vec3f.POSITIVE_Z.getDegreesQuaternion(rz));
 		matrices.translate(-px, -SHOULDER_Y, -SHOULDER_Z);
 	}
 }
